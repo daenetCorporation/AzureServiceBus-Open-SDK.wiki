@@ -7,7 +7,9 @@ By using of this library you can implement messaging applications which run on W
 The API is aligned to Azure Service Bus (Desktop) SDK and implements transport providers for HTTP/S and AMQP.
 HTTP/S transport is natively implemented in this SDK. AMQP transport provider used in this SDK is based on [Amqp Lite] (See also [on git](https://github.com/Azure/amqpnetlite)).
 
-## How to setup Build Environment?
+## Build Environment
+
+### ## How to setup Build Environment?
 
 1. Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
  
@@ -20,6 +22,10 @@ Step 3.	That credentials.json file should be in binary (bin\Debug\netcoreapp1.0)
 Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
 
 Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
+
+### ## How to create a nugget package?
+
+### ## How to reference nugget package?
 
 ## Samples
 
