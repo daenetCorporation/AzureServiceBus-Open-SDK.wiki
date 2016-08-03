@@ -35,4 +35,6 @@ Step 4.	Reading connection string from Setting class and stored in its Propertie
 
 ### ## How to Abandon and Complete message?
 
+### ## How to select protocol?
+
 
