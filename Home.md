@@ -23,6 +23,8 @@ Right now, the project build does not copy that file from project root to bin fo
 
 Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
 
+provide a reference to tests.***
+
 ### How to create a nugget package?
 
 ### How to reference nugget package?
