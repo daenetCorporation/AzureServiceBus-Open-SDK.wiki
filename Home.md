@@ -7,6 +7,7 @@ By using of this library you can implement messaging applications which run on W
 The API is aligned to Azure Service Bus (Desktop) SDK and implements transport providers for HTTP/S and AMQP.
 HTTP/S transport is natively implemented in this SDK. AMQP transport provider used in this SDK is based on [Amqp Lite] (See also [on git](https://github.com/Azure/amqpnetlite)).
 
+
 ## Build Environment
 
 ### How to setup Build Environment?
