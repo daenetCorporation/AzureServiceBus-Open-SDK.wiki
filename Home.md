@@ -13,7 +13,7 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
  
 2. Create credentials.json file and paste your Service Bus Connection String under SbConnectionString name, for example
 {
-"SbConnectionString": "Your Connection String with manage rights"; 
+## "SbConnectionString": "Your Connection String with manage rights"; 
 }
 
 Step 3.	That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
@@ -21,5 +21,18 @@ Right now, the project build does not copy that file from project root to bin fo
 
 Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
 
+## Samples
+
+### ## How to send message to Queue?
+
+### ## How to read message from Queue?
+
+### ## How to send message to topic?
+
+### ## How to receive message from Subscription ?
+
+### ## How to send message to EventHub?
+
+### ## How to Abandon and Complete message?
 
 
