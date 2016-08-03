@@ -9,7 +9,7 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 
 ## Build Environment
 
-### ## How to setup Build Environment?
+### How to setup Build Environment?
 
 1. Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
  
@@ -23,24 +23,24 @@ Right now, the project build does not copy that file from project root to bin fo
 
 Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
 
-### ## How to create a nugget package?
+### How to create a nugget package?
 
-### ## How to reference nugget package?
+### How to reference nugget package?
 
 ## Samples
 
-### ## How to send message to Queue?
+### How to send message to Queue?
 
-### ## How to read message from Queue?
+### How to read message from Queue?
 
-### ## How to send message to topic?
+### How to send message to topic?
 
-### ## How to receive message from Subscription ?
+### How to receive message from Subscription ?
 
-### ## How to send message to EventHub?
+### How to send message to EventHub?
 
-### ## How to Abandon and Complete message?
+### How to Abandon and Complete message?
 
-### ## How to select protocol?
+### How to select protocol?
 
 
