@@ -1,4 +1,4 @@
-## Welcome to the Azure Service Bus-Open-SDK :)
+## Welcome to the Azure Service Bus-Open-SDK  :)
 
 This is a lightweight .NET Core library, which provides messaging support Microsoft Azure Service Bus platform. 
 By using of this library you can do standard message operations for Queues, Topics, Subsription and EventHub entities.
@@ -9,14 +9,17 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 
 ## How to setup Build Environment?
 
-1. Step 1.	Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
+1. Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
  
-Step 2.	Create credentials.json file and past Connection String under SbConnectionString name, for example
+2. Create credentials.json file and paste your Service Bus Connection String under SbConnectionString name, for example
 {
-"SbConnectionString": "Your Connection String"; 
+"SbConnectionString": "Your Connection String with manage rights"; 
 }
+
 Step 3.	That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
-Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint
+Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
+
+Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
 
 
 
