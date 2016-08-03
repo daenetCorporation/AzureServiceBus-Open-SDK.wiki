@@ -16,7 +16,7 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
  
 2. Create credentials.json file and paste your Service Bus Connection String under SbConnectionString name, for example
 {
-## "SbConnectionString": "Your Connection String with manage rights"; 
+  "SbConnectionString": "Your Connection String with manage rights"; 
 }
 
 Step 3.	That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
