@@ -1,4 +1,4 @@
-## Welcome to the Azure Service Bus-Open-SDK  :)
+## Welcome to the Azure Service Bus-Open-SDK   :)
 
 This is a lightweight .NET Core library, which provides messaging support Microsoft Azure Service Bus platform. 
 By using of this library you can do standard message operations for Queues, Topics, Subsription and EventHub entities.
