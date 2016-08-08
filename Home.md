@@ -26,9 +26,9 @@ Step 4.	Reading connection string from Setting class and stored in its Propertie
 
 provide a reference to tests.***
 
-### How to create a nugget package?
+### How to create a nuget package?
 
-### How to reference nugget package?
+### How to reference nuget package?
 
 ## Samples
 
