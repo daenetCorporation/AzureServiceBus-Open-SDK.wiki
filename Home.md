@@ -118,7 +118,6 @@ Similarly, send message to Topic using Amqp and HTTP protocols with value Double
             `{`
                 `Properties = { { key, value } }`
             `};`
-
             `eventHubClient.Send(msg).Wait();`
         `}`
 
