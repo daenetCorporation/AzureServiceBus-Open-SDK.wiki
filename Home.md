@@ -112,7 +112,6 @@ Similarly, send message to Topic using Amqp and HTTP protocols with value Double
 `public void SendToEventHubUsingHttp()`
         `{`
             `EventHubClient eventHubClient = EventHubClient.FromConnectionString(Settings.EndPoint,eventHubName, protocol);`
-            
             `string key = "test";`
             `int value = 12345;`
             `Message msg = new Message("Sample message")`
