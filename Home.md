@@ -19,12 +19,9 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
   "SbConnectionString": "Your Connection String with manage rights"; 
 }
 
-Step 3.	That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
+3. That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
 Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
-
-Step 4.	Reading connection string from Setting class and stored in its Properties EndPoint ***
-
-provide a reference to tests.***
+4. Reading connection string from Setting class and stored in its Properties EndPoint.
 
 ### How to create a nuget package?
 
@@ -33,6 +30,22 @@ provide a reference to tests.***
 ## Samples
 
 ### How to send message to Queue?
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Create Message with Properties, key and value.
+* Send Message using Queue Client. For example, send Message with integer value 
+
+public void SendToQueueUsingAmqp_Int32()
+    {
+       QueueClient client = QueueCli-ent.FromConnectionString(Settings.EndPoint, path, protocol);
+       string key = "test";
+       int value = 12345;
+       Message msg = new Message ("Sample message")
+       {
+            Properties = { { key, value} }
+       };
+           client.Send(msg).Wait();
+    }
+Similarly, send message to Queue using  Amqp and HTTP protocols and value Double, Float, Object, Message Body, Message Id and so on
 
 ### How to read message from Queue?
 
