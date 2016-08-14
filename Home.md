@@ -30,13 +30,14 @@ Right now, the project build does not copy that file from project root to bin fo
 ## Samples
 
 ### How to send message to Queue?
+
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Create Message with Properties, key and value.
 * Send Message using Queue Client. For example, send Message with integer value 
 
 `public void SendToQueueUsingAmqp_Int32()`
 `{`
-   `QueueClient client = QueueCli-ent.FromConnectionString(Settings.EndPoint, path, protocol);`
+   `QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);`
    `string key = "test";`
    `int value = 12345;`
    `Message msg = new Message ("Sample message")`
@@ -50,14 +51,107 @@ Similarly, send message to Queue using  Amqp and HTTP protocols and value Double
 
 ### How to read message from Queue?
 
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Give Receive Mode (ReceiveAndDelete,PeekLock).
+* Example
+
+`Public void ReadMessageFromQueue()`
+`{`
+  `QueueClient client = QueueCli-ent.FromConnectionString(Settings.EndPoint, path, protocol);`
+  `while (true)`
+            `{`
+                `var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete);`
+                `if (rcvMessage == null)`
+                    `break;`
+            `}`
+`}`
+
 ### How to send message to topic?
+
+* Create a Topic Client with connection string, Topic path and Protocol.
+* Create Message with Properties, key and value.
+* Send Message using Topic Client. For example, send Message with integer value 
+
+`public void SendToTopicUsingHttp_Int32()`
+        `{`
+            `TopicClient topicClient = TopicCli-ent.FromConnectionString(Settings.EndPoint, topicName, protocol);`
+            `string key = "test";`
+            `int value = 12345;`
+            `Message msg = new Message("Sample message")`
+            `{`
+                `Properties = { { key, value } }`
+            `};`
+            `topicClient.Send(msg).Wait();`
+      `}`
+
+Similarly, send message to Topic using Amqp and HTTP protocols with value Double, Float and so on. 
 
 ### How to receive message from Subscription ?
 
+* Create a Subscription Client with connection string, Topic path, Subscription name and Protocol.
+* Give Receive Mode (ReceiveAndDelete,PeekLock).
+* Example
+
+`Public void ReceiveMessageFromSubscription()`
+`{`
+ `SubscriptionClient client = SubscriptionClient.FromConnectionString(Settings.EndPoint, topicName, subName, protocol);`
+            `while (true)`
+            `{`
+                `Message rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete);`
+                `if (rcvMessage == null)`
+                    `break;`
+            `}`
+`}`
+
 ### How to send message to EventHub?
 
-### How to Abandon and Complete message?
+* Create an Event Hub Client with connection string, Event Hub path and Protocol.
+* Create Message with Properties, key and value.
+* Send Message using Event Hub Client. For example, send Message using Http protocol
 
+`public void SendToEventHubUsingHttp()`
+        `{`
+            `EventHubClient eventHubClient = `
+`EventHubClient.FromConnectionString(Settings.EndPoint,eventHubName, protocol);`
+            
+            `string key = "test";`
+            `int value = 12345;`
+            `Message msg = new Message("Sample message")`
+            `{`
+                `Properties = { { key, value } }`
+            `};`
+
+            `eventHubClient.Send(msg).Wait();`
+        `}`
+
+Similarly, send Message to Event Hub using Amqp protocols. 
+
+### How to Abandon and Complete message?
+**Abandon Message**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Abandon the message with Queue Client.
+* Example 
+
+ public void RcvAbandonFromQueueUsingHttp()
+        {
+            QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            var rcvMsg = client.Receive(ReceiveMode.PeekLock);
+            client.Abandon(rcvMsg);
+            rcvMsg = client.Receive(ReceiveMode.PeekLock);
+        }
+
+**Complete Message**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Complete the message with Queue Client.
+* Example 
+
+public void RcvCompleteFromQueueUsingHttp()
+        {
+            QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            var rcvMsg = client.Receive(ReceiveMode.PeekLock);
+            client.Complete(rcvMsg);
+            rcvMsg = client.Receive(ReceiveMode.PeekLock);
+        }
 ### How to select protocol?
 
 
