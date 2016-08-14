@@ -94,7 +94,7 @@ Similarly, send message to Topic using Amqp and HTTP protocols with value Double
 
 `Public void ReceiveMessageFromSubscription()`
 `{`
- `SubscriptionClient client = SubscriptionClient.FromConnectionString(Settings.EndPoint, topicName, subName, protocol);`
+` SubscriptionClient client = SubscriptionClient.FromConnectionString(Settings.EndPoint, topicName, subName, protocol);`
             `while (true)`
             `{`
                 `Message rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete);`
@@ -132,26 +132,26 @@ Similarly, send Message to Event Hub using Amqp protocols.
 * Abandon the message with Queue Client.
 * Example 
 
- public void RcvAbandonFromQueueUsingHttp()
-        {
-            QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
-            var rcvMsg = client.Receive(ReceiveMode.PeekLock);
-            client.Abandon(rcvMsg);
-            rcvMsg = client.Receive(ReceiveMode.PeekLock);
-        }
+` public void RcvAbandonFromQueueUsingHttp()`
+        `{`
+            `QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);`
+            `var rcvMsg = client.Receive(ReceiveMode.PeekLock);`
+            `client.Abandon(rcvMsg);`
+            `rcvMsg = client.Receive(ReceiveMode.PeekLock);`
+        `}`
 
 **Complete Message**
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Complete the message with Queue Client.
 * Example 
 
-public void RcvCompleteFromQueueUsingHttp()
-        {
-            QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
-            var rcvMsg = client.Receive(ReceiveMode.PeekLock);
-            client.Complete(rcvMsg);
-            rcvMsg = client.Receive(ReceiveMode.PeekLock);
-        }
+`public void RcvCompleteFromQueueUsingHttp()`
+        `{`
+            `QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);`
+            `var rcvMsg = client.Receive(ReceiveMode.PeekLock);`
+            `client.Complete(rcvMsg);`
+            `rcvMsg = client.Receive(ReceiveMode.PeekLock);`
+        `}`
 ### How to select protocol?
 
 
