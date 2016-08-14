@@ -45,6 +45,7 @@ public void SendToQueueUsingAmqp_Int32()
        };
            client.Send(msg).Wait();
     }
+
 Similarly, send message to Queue using  Amqp and HTTP protocols and value Double, Float, Object, Message Body, Message Id and so on
 
 ### How to read message from Queue?
