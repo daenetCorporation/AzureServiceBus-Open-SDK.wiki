@@ -35,16 +35,16 @@ Right now, the project build does not copy that file from project root to bin fo
 * Send Message using Queue Client. For example, send Message with integer value 
 
 public void SendToQueueUsingAmqp_Int32()
-    {
-       QueueClient client = QueueCli-ent.FromConnectionString(Settings.EndPoint, path, protocol);
-       string key = "test";
-       int value = 12345;
-       Message msg = new Message ("Sample message")
-       {
-            Properties = { { key, value} }
-       };
-           client.Send(msg).Wait();
-    }
+{
+   QueueClient client = QueueCli-ent.FromConnectionString(Settings.EndPoint, path, protocol);
+   string key = "test";
+   int value = 12345;
+   Message msg = new Message ("Sample message")
+      {
+       Properties = { { key, value} }
+      };
+      client.Send(msg).Wait();
+}
 
 Similarly, send message to Queue using  Amqp and HTTP protocols and value Double, Float, Object, Message Body, Message Id and so on
 
