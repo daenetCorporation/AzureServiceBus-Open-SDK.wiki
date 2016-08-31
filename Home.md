@@ -89,11 +89,12 @@ public void SendToQueueUsingAmqp_Int32()
 }
 ````
 
-Similarly, send message to Queue using  Amqp and HTTP protocols and value Double, Float, Object, Message Body, Message Id and so on
+Similarly, send message to Queue using  Amqp and HTTP protocols and value Double, Float, Message Body, Message Id and so on
+
 ### How to read message from Queue?
 
 * Create a Queue Client with connection string, Queue path and Protocol.
-* Give Receive Mode (ReceiveAndDelete,PeekLock).
+* Give Receive Mode (ReceiveAndDelete or PeekLock).
 * Example
 ````C#
 Public void ReadMessageFromQueue()
@@ -101,14 +102,57 @@ Public void ReadMessageFromQueue()
   QueueClient client = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
   while (true)
             {
-                var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete);
+                var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete).Result;
                 if (rcvMessage == null)
                     break;
             }
 }
 ````
+### How to send Object to Queue using Http Protocol?
 
-### How to send message to topic?
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Create Message with Properties, key and value.
+* Create an Object
+* Send Message using Queue Client. For example,
+
+```C#
+ public void SendToQueueUsingHttp_ClassObject()
+        {
+            var qclient =  QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            string key = "test";
+            int value = 12345;
+            TestClass tClass = new TestClass("ServiceBussSdk", 123456);
+            Message msg = new Message(tClass)
+            {
+                Properties = { { key, value } },
+                MessageId = "12345"
+            };
+            qclient.Send(msg).Wait();
+         }
+```
+Similarly, send to Topic using Http
+
+### How to read Object from Queue using Http Protocol?
+
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Give Receive Mode (ReceiveAndDelete or PeekLock).
+* Example
+
+```C#
+ public void ReadFromQueueUsingHttp_ClassObject()
+        {
+            var qclient =  QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+             var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result;
+            TestClass classObject = rcvMsg.GetBody<TestClass>();
+        }
+```
+Similarly, read from Topic using Http
+
+### How to read Object from Queue using Amqp Protocol?
+
+### How to read Object from Queue using Amqp Protocol?
+
+### How to send message to Topic?
 
 * Create a Topic Client with connection string, Topic path and Protocol.
 * Create Message with Properties, key and value.
@@ -140,7 +184,7 @@ Public void ReceiveMessageFromSubscription()
  SubscriptionClient client = SubscriptionClient.FromConnectionString(Settings.EndPoint, topicName, subName, protocol);
             while (true)
             {
-                Message rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete);
+                Message rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete).Result;
                 if (rcvMessage == null)
                     break;
             }
@@ -169,10 +213,13 @@ public void SendToEventHubUsingHttp()
 Similarly, send Message to Event Hub using Amqp protocols. 
 
 ### How to Abandon and Complete message?
+
 **Abandon Message**
+
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Abandon the message with Queue Client.
 * Example 
+
 ````C#
  public void RcvAbandonFromQueueUsingHttp()
         {
@@ -182,7 +229,9 @@ Similarly, send Message to Event Hub using Amqp protocols.
             rcvMsg = client.Receive(ReceiveMode.PeekLock);
         }
 ````
+
 **Complete Message**
+
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Complete the message with Queue Client.
 * Example 
