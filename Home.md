@@ -14,14 +14,53 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 
 1. Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
  
-2. Create credentials.json file and paste your Service Bus Connection String under SbConnectionString name, for example
+2. Create credentials.json file and paste your Service Bus Connection String, Queue Name and Topic Name under SbConnectionString, QueueName and TopicName, for example
 `{`
-  `"SbConnectionString": "Your Connection String with manage rights"; `
+  `"SbConnectionString": "Your Connection String with manage rights";`
+   `"RequiredEntities":{`
+`"QueueName0":"Your Queue Name",`
+`....`
+`"QueueName18":"Your Queue Name",`
+`"TopicName0":"Your Topic Name",`
+`....`
+`"TopicName15":"Your Topic Name"`
+  `}`
 `}`
-
+For each Test used individual Queue and Topic because Tests run parallel.   
 3. That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
 Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
-4. Reading connection string from Setting class and stored in its Properties EndPoint.
+4. Reading from Setting class using ConfigurationBuilder and stored in Properties.For example 
+ `public class Settings`
+    `{`
+        `public static string EndPoint { get; set; }`
+        `public static string Queue0 { get; set; }`
+        `.......`
+        `public static string Queue17 { get; set; }`
+        `public static string Topic0 { get; set; }`
+        `........`
+        `public static string Topic14 { get; set; }`
+
+        `static Settings()`
+        `{`
+            `string credentialsConfigFileName = "credentials.json";`
+            `var builder = new ConfigurationBuilder();`
+            `if (File.Exists(credentialsConfigFileName))`
+            `{`
+                `builder.AddJsonFile(credentialsConfigFileName);`
+                `var cfg = builder.Build();`
+                `EndPoint = cfg["SbConnectionString"];`
+                `var entities = cfg.GetSection("RequiredEntities");`
+                `Queue0 = entities["QueueName0"];`
+                `.....`
+                `Queue17 = entities["QueueName17"];`
+                `Topic0 = entities["TopicName0"];`
+                `......`
+                `Topic14 = entities["TopicName14"];`
+            `}`
+            `else`
+                `throw new Exception(@"Please provide the credentials for Service Bus entities in the config file ${credentialsConfigFileName}.");`
+        `}`
+    `} `
 
 ### How to create a nuget package?
 
