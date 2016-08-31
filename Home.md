@@ -39,7 +39,6 @@ Right now, the project build does not copy that file from project root to bin fo
         `public static string Topic0 { get; set; }`
         `........`
         `public static string Topic14 { get; set; }`
-
         `static Settings()`
         `{`
             `string credentialsConfigFileName = "credentials.json";`
