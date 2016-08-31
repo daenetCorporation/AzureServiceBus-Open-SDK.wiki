@@ -18,23 +18,23 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 
 `{`
   
-`"SbConnectionString": "Your Connection String with manage rights";`
+   `"SbConnectionString": "Your Connection String with manage rights";`
    
-`"RequiredEntities":{`
+  `"RequiredEntities":{`
 
-`"QueueName0":"Your Queue Name",`
+      `"QueueName0":"Your Queue Name",`
 
-`....`
+      `....`
 
-`"QueueName18":"Your Queue Name",`
+      `"QueueName18":"Your Queue Name",`
 
-`"TopicName0":"Your Topic Name",`
+      `"TopicName0":"Your Topic Name",`
 
-`....`
+      `....`
 
-`"TopicName15":"Your Topic Name"`
+      `"TopicName15":"Your Topic Name"`
   
-`}`
+    `}`
 
 `}`
 
