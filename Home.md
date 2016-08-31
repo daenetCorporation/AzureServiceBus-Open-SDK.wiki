@@ -15,16 +15,27 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 1. Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows)
  
 2. Create credentials.json file and paste your Service Bus Connection String, Queue Name and Topic Name under SbConnectionString, QueueName and TopicName, for example
+
 `{`
-  `"SbConnectionString": "Your Connection String with manage rights";`
-   `"RequiredEntities":{`
+  
+`"SbConnectionString": "Your Connection String with manage rights";`
+   
+`"RequiredEntities":{`
+
 `"QueueName0":"Your Queue Name",`
+
 `....`
+
 `"QueueName18":"Your Queue Name",`
+
 `"TopicName0":"Your Topic Name",`
+
 `....`
+
 `"TopicName15":"Your Topic Name"`
-  `}`
+  
+`}`
+
 `}`
 
 For each Test used individual Queue and Topic because Tests run parallel.   
