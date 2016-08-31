@@ -26,11 +26,13 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 `"TopicName15":"Your Topic Name"`
   `}`
 `}`
+
 For each Test used individual Queue and Topic because Tests run parallel.   
 3. That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
 Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
 4. Reading from Setting class using ConfigurationBuilder and stored in Properties.For example 
- `public class Settings`
+ 
+`public class Settings`
     `{`
         `public static string EndPoint { get; set; }`
         `public static string Queue0 { get; set; }`
