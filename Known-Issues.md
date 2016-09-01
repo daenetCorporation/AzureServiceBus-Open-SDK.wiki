@@ -1,4 +1,3 @@
-### Known issues
 There have some known issues 
 
 1. HTTP protocol returns string : If you want to compare with integer, double or some other type first you have parse it then compare it. for example 
