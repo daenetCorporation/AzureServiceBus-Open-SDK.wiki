@@ -148,9 +148,157 @@ Similarly, send to Topic using Http
 ```
 Similarly, read from Topic using Http
 
-### How to read Object from Queue using Amqp Protocol?
+### How to send Object to Queue using Amqp Protocol?
+
+**Using DataContractSerializer**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Create a DataContractSerializer with type of Object class. 
+* Create an Object of your class.
+* Write the object to the XML document or stream with the specified Stream.
+* Read all characters from the Stream using StreamReader and store in string type variable.
+* Create Message with Properties, key and value.
+* Send Message using Queue Client. For example,
+```C#
+ public void SendToQueueUsingAmqp_ReadCustomBodyDataContractSerializer()
+        {
+            var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            var dataConSer = new DataContractSerializer(typeof(TestClass));
+
+            string key = "test";
+            int value = 12345;
+            TestClass tClass = new TestClass("ServiceBussSdk", 123456);
+
+            using (MemoryStream stream = new MemoryStream())
+            {
+                dataConSer.WriteObject(stream, tClass);
+                stream.Position = 0;
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    string strMsg = reader.ReadToEnd();
+                    Message msg = new Message(strMsg)
+                    {
+                        Properties = { { key, value } },
+                        MessageId = "12345"
+                    };
+
+                    qclient.Send(msg).Wait();  
+                }
+            }
+        }
+```
+**Using JsonConvert**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Create an object of your class and covert it into JSON string using JsonConvert.
+* Create Message with Properties, key and value.
+* Send Message using Queue Client. For example,
+```C#
+ public void SendToQueueUsingAmqp_CustomBodyJsonConvert()
+        {
+            var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            string key = "test";
+            int value = 12345;
+            TestClass tClass = new TestClass("ServiceBussSdk", 123456);
+            var strMgs = JsonConvert.SerializeObject(tClass);
+            Message msg = new Message(strMgs)
+            {
+                Properties = { { key, value } },
+                MessageId = "12345"
+            };
+            qclient.Send(msg).Wait();
+        }
+```
+**Using XmlSerializer**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Serialize your object and convert it into XML string using StringWriter.
+* Create Message with Properties, key and value.
+* Send Message using Queue Client. For example,
+```C#
+public void SendToQueueUsingAmqp_CustomBodyXmlSerializer()
+        {
+            var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            string key = "test";
+            int value = 12345;
+            TestClass tClass = new TestClass("ServicebussOpenSdk",522);
+            XmlSerializer xmlSerializer = new XmlSerializer(typeof(TestClass));
+            using (StringWriter textWriter = new StringWriter())
+            {
+                xmlSerializer.Serialize(textWriter, tClass);
+                var txt =  textWriter.ToString();
+                Message msg = new Message(txt)
+                {
+                    Properties = { { key, value } },
+                    MessageId = "12345"
+                };
+                qclient.Send(msg).Wait();
+            }
+        }
+```
+Similarly, send object to Topic using Amqp
 
 ### How to read Object from Queue using Amqp Protocol?
+
+**Using DataContractSerializer**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Receive the message as a Stream.
+* Convert stream to string using DataContractSerializer and write it to MemoryStream using StreamWriter.
+* Deserialize it to specified type. For example,
+```C#
+ public void ReadFromQueueUsingAmqp_ReadCustomBodyDataContractSerializer()
+        {
+            var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+                    var rcvStrMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result;
+
+                    Assert.True(rcvStrMsg != null);
+
+                    var msgStream = rcvStrMsg.GetBodyStream();
+                    dataConSer = new DataContractSerializer(typeof(string));
+                    string msgAsString = dataConSer.ReadObject(msgStream) as string;
+                    using (MemoryStream memStr = new MemoryStream())
+                    {
+                        using (StreamWriter sW = new StreamWriter(memStr))
+                        {
+                            sW.Write(msgAsString);
+
+                            sW.Flush();
+
+                            memStr.Position = 0;
+                            dataConSer = new DataContractSerializer(typeof(TestClass));
+
+                            TestClass rcvObj = dataConSer.ReadObject(memStr) as TestClass;
+                            Assert.True(rcvObj != null);
+                        }
+                    }  
+                }
+            }
+        }
+``` 
+**Using XmlSerializer**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Receive message body as string and deseserialize it to specified type. For example,
+```C#
+public void ReadFromQueueUsingAmqp_CustomBodyXmlSerializer()
+        {
+            var qclient = getQueueClient(Settings.Queue18, "amqp");     
+            var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result.GetBody<string>();
+            using (StringReader textReader = new StringReader(rcvMsg))
+            {
+                var rcvObj = xmlSerializer.Deserialize(textReader) as TestClass;
+            }  
+        }
+```
+
+**Using JsonConvert**
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Receive message body as string and deserialize it to specified type. For example,
+```C#
+public void ReadFromQueueUsingAmqp_CustomBodyJsonConvert()
+        {
+            var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
+            var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result.GetBody<string>();
+            TestClass rcvObj = JsonConvert.DeserializeObject<TestClass>(rcvMsg);
+        }
+```
+Similarly, read from Topic using Amqp
 
 ### How to send message to Topic?
 
