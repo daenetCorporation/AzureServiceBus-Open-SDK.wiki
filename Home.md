@@ -27,9 +27,17 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
     }
 }
 ```
-* That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project.
-Right now, the project build does not copy that file from project root to bin folder. This is why it should be copied manually.
-* Reading from Setting class using ConfigurationBuilder and stored in Properties.For example 
+* That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project solution.
+Right now, the project build does not copy that file from project root to bin folder. That's why it should be copied manually. Or, write "copyToOutput": "credentials.json" under buildOptions name in project.json file so, it will be copied automatically.
+```Json
+{
+  "version": "1.0.0-*",
+  "buildOptions": {
+    "emitEntryPoint": true,
+    "copyToOutput": "credentials.json"
+  }
+```
+* Reading from Setting class using ConfigurationBuilder and stored in Properties. For example 
  
 ```C#
 public class Settings
@@ -112,7 +120,7 @@ Public void ReadMessageFromQueue()
 
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Create Message with Properties, key and value.
-* Create an Object
+* Create specified class object.
 * Send Message using Queue Client. For example,
 
 ```C#
@@ -135,8 +143,7 @@ Similarly, send to Topic using Http
 ### How to read Object from Queue using Http Protocol?
 
 * Create a Queue Client with connection string, Queue path and Protocol.
-* Give Receive Mode (ReceiveAndDelete or PeekLock).
-* Example
+* Receive message body as specified class. for example,
 
 ```C#
  public void ReadFromQueueUsingHttp_ClassObject()
@@ -152,9 +159,8 @@ Similarly, read from Topic using Http
 
 **Using DataContractSerializer**
 * Create a Queue Client with connection string, Queue path and Protocol.
-* Create a DataContractSerializer with type of Object class. 
-* Create an Object of your class.
-* Write the object to the XML document or stream with the specified Stream.
+* Create a DataContractSerializer with type of specified class. 
+* Write the object stream with the specified Stream.
 * Read all characters from the Stream using StreamReader and store in string type variable.
 * Create Message with Properties, key and value.
 * Send Message using Queue Client. For example,
