@@ -5,9 +5,9 @@ If you want to compare with integer, double or some other type first you have pa
 ```C#
 public void SendToQueueUsingHttp_Int32()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols 
             var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
             string key = "test";
             int value = 12345;
@@ -30,3 +30,6 @@ public void SendToQueueUsingHttp_Int32()
 ```
 ### Double with dot(.) 
 Every double type should be with dot, for example ```double value = 250.0```
+
+### Int64 with L
+64-bit signed integer should be with L, for example ```Int64 value = 225511L```
