@@ -1,5 +1,3 @@
-## Samples
-
 ### How to send message to Queue?
 
 * Create a Queue Client with connection string, Queue path and Protocol.
