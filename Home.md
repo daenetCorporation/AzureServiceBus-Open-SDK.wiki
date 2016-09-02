@@ -86,9 +86,9 @@ public class Settings
 ````C#
 public void SendToQueueUsingAmqp_Int32()
 {
-   var connectionString = "Your Connection String with manage rights";
-   var path = "Your Queue name"
-   var protocol = "Protocol name, for example, amqp or http"
+   var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+   var path = "queuename"; //Name of the Queue
+   var protocol = "amqp"; //Protocol name, currently support http and amqp protocols 
    QueueClient client = QueueClient.FromConnectionString(connectionString, path, protocol);
    string key = "test";
    int value = 12345;
@@ -110,9 +110,9 @@ Similarly, send message to Queue using  Amqp and HTTP protocols and value Double
 ````C#
 Public void ReadMessageFromQueue()
 {
-   var connectionString = "Your Connection String with manage rights";
-   var path = "Your Queue name"
-   var protocol = "Protocol name, for example, amqp or http"
+   var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+   var path = "queuename"; //Name of the Queue
+   var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
    QueueClient client = QueueClient.FromConnectionString(connectionString, path, protocol);
    while (true)
             {
@@ -132,9 +132,9 @@ Public void ReadMessageFromQueue()
 ```C#
  public void SendToQueueUsingHttp_ClassObject()
         {
-           var connectionString = "Your Connection String with manage rights";
-           var path = "Your Queue name"
-           var protocol = "Protocol name, for example, amqp or http"
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             var qclient =  QueueClient.FromConnectionString(connectonString, path, protocol);
             string key = "test";
             int value = 12345;
@@ -157,9 +157,9 @@ Similarly, send to Topic using Http
 ```C#
  public void ReadFromQueueUsingHttp_ClassObject()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name"
-            var protocol = "Protocol name, for example, amqp or http"
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             var qclient =  QueueClient.FromConnectionString(connectionString, path, protocol);
              var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result;
             TestClass classObject = rcvMsg.GetBody<TestClass>();
@@ -179,9 +179,9 @@ Similarly, read from Topic using Http
 ```C#
  public void SendToQueueUsingAmqp_ReadCustomBodyDataContractSerializer()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
             var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
             var dataConSer = new DataContractSerializer(typeof(TestClass));
 
@@ -215,9 +215,9 @@ Similarly, read from Topic using Http
 ```C#
  public void SendToQueueUsingAmqp_CustomBodyJsonConvert()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name"
-            var protocol = "Protocol name, for example, amqp or http"
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
             var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
             string key = "test";
             int value = 12345;
@@ -239,9 +239,9 @@ Similarly, read from Topic using Http
 ```C#
 public void SendToQueueUsingAmqp_CustomBodyXmlSerializer()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
             var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
             string key = "test";
             int value = 12345;
@@ -272,9 +272,9 @@ Similarly, send object to Topic using Amqp
 ```C#
  public void ReadFromQueueUsingAmqp_ReadCustomBodyDataContractSerializer()
         {
-                   var connectionString = "Your Connection String with manage rights";
-                   var path = "Your Queue name";
-                   var protocol = "Protocol name, for example, amqp or http";
+                   var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+                    var path = "queuename"; //Name of the Queue
+                    var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
                    var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
                     var rcvStrMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result;
 
@@ -308,9 +308,9 @@ Similarly, send object to Topic using Amqp
 ```C#
 public void ReadFromQueueUsingAmqp_CustomBodyXmlSerializer()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
             var qclient = QueueClient.FromConnectionString(connectionString, path, protocol);
             var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result.GetBody<string>();
             using (StringReader textReader = new StringReader(rcvMsg))
@@ -326,9 +326,9 @@ public void ReadFromQueueUsingAmqp_CustomBodyXmlSerializer()
 ```C#
 public void ReadFromQueueUsingAmqp_CustomBodyJsonConvert()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name";
-            var protocol = "Protocol name, for example, amqp or http";
+           var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
             var qclient = QueueClient.FromConnectionString(Settings.EndPoint, path, protocol);
             var rcvMsg = qclient.Receive(ReceiveMode.ReceiveAndDelete).Result.GetBody<string>();
             TestClass rcvObj = JsonConvert.DeserializeObject<TestClass>(rcvMsg);
@@ -344,9 +344,9 @@ Similarly, read from Topic using Amqp
 ````C#
 public void SendToTopicUsingHttp_Int32()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var topicName = "Your Topic name";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var topicName= "tipicname"; //Name of the Topic
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             TopicClient topicClient = TopicClient.FromConnectionString(connectionString, topicName, protocol);
             string key = "test";
             int value = 12345;
@@ -368,10 +368,10 @@ Similarly, send message to Topic using Amqp and HTTP protocols with value Double
 ````C#
 Public void ReceiveMessageFromSubscription()
 {
-            var connectionString = "Your Connection String with manage rights";
-            var topicName= "Your Topic name";
-            var subName = "Subscription name in specified Topic";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var topicName = "topicName"; //Name of the Topic
+            var subName = "subscription"// Subscription name in specified Topic
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             SubscriptionClient client = SubscriptionClient.FromConnectionString(connectionString, topicName, subName, protocol);
             while (true)
             {
@@ -390,9 +390,9 @@ Public void ReceiveMessageFromSubscription()
 ````C#
 public void SendToEventHubUsingHttp()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var eventHubName = "Name of your Event Hub";
-            var protocol = "Protocol name, for example, amqp or http";
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var eventHubName= "eventHubName"; //Name of the Event Hub
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             EventHubClient eventHubClient = EventHubClient.FromConnectionString(Settings.EndPoint,eventHubName, protocol);
             string key = "test";
             int value = 12345;
@@ -417,9 +417,9 @@ Similarly, send Message to Event Hub using Amqp protocols.
 ````C#
  public void RcvAbandonFromQueueUsingHttp()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name"
-            var protocol = "Protocol name, for example, amqp or http"
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             var qclient =  QueueClient.FromConnectionString(connectionString, path, protocol);
             var rcvMsg = qclient.Receive(ReceiveMode.PeekLock);
             qclient.Abandon(rcvMsg);
@@ -435,9 +435,9 @@ Similarly, send Message to Event Hub using Amqp protocols.
 ````C#
 public void RcvCompleteFromQueueUsingHttp()
         {
-            var connectionString = "Your Connection String with manage rights";
-            var path = "Your Queue name"
-            var protocol = "Protocol name, for example, amqp or http"
+            var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+            var path = "queuename"; //Name of the Queue
+            var protocol = "http"; //Protocol name, currently support http and amqp protocols
             var qclient =  QueueClient.FromConnectionString(connectionString, path, protocol);
             var rcvMsg = qclient.Receive(ReceiveMode.PeekLock);
             qclient.Complete(rcvMsg);
