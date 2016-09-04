@@ -13,22 +13,13 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 ### How to setup Build Environment?
 
 * Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows) 
-* Create credentials.json file and paste your Service Bus Connection String, Queue Name and Topic Name under SbConnectionString, QueueName and TopicName, for example
+* Create credentials.json file and paste your Service Bus Connection String with manage rights under SbConnectionString name, for example
 ```Json
 {
    "SbConnectionString": "Your Connection String with manage rights",
-   "RequiredEntities":{
-      "QueueName0":"Your Queue Name",
-       ....
-      "QueueName18":"Your Queue Name",
-      "TopicName0":"Your Topic Name",
-       ....
-      "TopicName15":"Your Topic Name"
-    }
 }
 ```
-* That credentials.json file should be in binary (bin\Debug\netcoreapp1.0) folder as well as in project solution.
-Right now, the project build does not copy that file from project root to bin folder. That's why it should be copied manually. Or, write "copyToOutput": "credentials.json" under buildOptions name in project.json file so, it will be copied automatically.
+* Write "copyToOutput": "credentials.json" under buildOptions name in project.json file so, it will be copied automatically to binary (bin\Debug\netcoreapp1.0) folder.
 ```Json
 {
   "version": "1.0.0-*",
@@ -43,12 +34,6 @@ Right now, the project build does not copy that file from project root to bin fo
 public class Settings
     {
         public static string EndPoint { get; set; }
-        public static string Queue0 { get; set; }
-        .......
-        public static string Queue17 { get; set; }
-        public static string Topic0 { get; set; }
-        ........
-        public static string Topic14 { get; set; }
         static Settings()
         {
             string credentialsConfigFileName = "credentials.json";
@@ -58,13 +43,6 @@ public class Settings
                 builder.AddJsonFile(credentialsConfigFileName);
                 var cfg = builder.Build();
                 EndPoint = cfg["SbConnectionString"];
-                var entities = cfg.GetSection("RequiredEntities");
-                Queue0 = entities["QueueName0"];
-                .....
-                Queue17 = entities["QueueName17"];
-                Topic0 = entities["TopicName0"];
-                ......
-                Topic14 = entities["TopicName14"];
           }
             else
                 throw new Exception(@"Please provide the credentials for Service Bus entities in the config file ${credentialsConfigFileName}.");
