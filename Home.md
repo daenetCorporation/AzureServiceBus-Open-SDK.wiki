@@ -73,5 +73,14 @@ public class Settings
 ```
 
 ### How to create a nuget package?
+Add this to project.json file.
+```Json
+"scripts": {
+  "postcompile": ["dotnet pack --no-build --configuration %compile:Configuration%"]
+}
+```
+This will run the dotnet pack command which will pack build output produced after compilation into a NuGet package.
 
 ### How to reference nuget package?
+Right-Click on project solution and select Manage NuGet Packages. From NuGet option add nuget packages.
+
