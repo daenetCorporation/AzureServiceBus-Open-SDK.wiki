@@ -13,46 +13,10 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 ### How to setup Build Environment?
 
 * Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows) 
-* In order to run Unit Tests, create configuration file with name 'credentials.json' and add it to your unit test project. Please enter your Service Bus Connection String with manage rights under SbConnectionString name as shown below:
+* In order to run Unit Tests, create configuration file with name '[credentials.json](https://github.com/daenetCorporation/AzureServiceBus-Open-SDK/blob/master/credentials.json)' and add it to your unit test project. Please enter your Service Bus Connection String with manage rights and all Queue and Topic names. To see more information please go to [Unit Test](https://github.com/daenetCorporation/AzureServiceBus-Open-SDK/wiki/Unit-Tests) page.
 
-```Json
-{
-   "SbConnectionString": "Your Connection String with manage rights",
-}
-```
-On start of unit tests the program will lookup the configuration file 'credentials.json' and read required settings. For this reason 'project.json' file is set to copy 'credentials.json' file to output folder. For more information please see property 'copyToOutput' in 'project.json'.
-
-* Write "copyToOutput": "credentials.json" under buildOptions name in project.json file so, it will be copied automatically to binary (bin\Debug\netcoreapp1.0) folder.
-```Json
-{
-  "version": "1.0.0-*",
-  "buildOptions": {
-    "emitEntryPoint": true,
-    "copyToOutput": "credentials.json"
-  }
-```
-* Reading from Setting class using ConfigurationBuilder and stored in Properties. For example 
- 
-```C#
-public class Settings
-    {
-        public static string EndPoint { get; set; }
-        static Settings()
-        {
-            string credentialsConfigFileName = "credentials.json";
-            var builder = new ConfigurationBuilder();
-            if (File.Exists(credentialsConfigFileName))
-            {
-                builder.AddJsonFile(credentialsConfigFileName);
-                var cfg = builder.Build();
-                EndPoint = cfg["SbConnectionString"];
-          }
-            else
-                throw new Exception(@"Please provide the credentials for Service Bus entities in the config file ${credentialsConfigFileName}.");
-        }
-    } 
-```
 ## Samples
+
 ### How to send message ?
 * Create a Queue Client with connection string, Queue path and Protocol.
 * Create Message with Properties, key and value.
