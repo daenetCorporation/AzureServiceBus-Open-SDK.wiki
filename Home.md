@@ -13,7 +13,7 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 ### How to setup Build Environment?
 
 * Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows) 
-* In order to run Unit Tests, create configuration file with name 'credentials.json'. Please enter your Service Bus Connection String with manage rights under SbConnectionString name as shown below:
+* In order to run Unit Tests, create configuration file with name 'credentials.json' and add it to your unit test project. Please enter your Service Bus Connection String with manage rights under SbConnectionString name as shown below:
 
 ```Json
 {
