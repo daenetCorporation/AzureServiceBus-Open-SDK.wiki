@@ -13,12 +13,15 @@ HTTP/S transport is natively implemented in this SDK. AMQP transport provider us
 ### How to setup Build Environment?
 
 * Download and Install .Net Core. Details [here](https://www.microsoft.com/net/core#windows)(https://www.microsoft.com/net/core#windows) 
-* Create credentials.json file and paste your Service Bus Connection String with manage rights under SbConnectionString name, for example
+* In order to run Unit Tests, create configuration file with name 'credentials.json'. Please enter your Service Bus Connection String with manage rights under SbConnectionString name as shown below:
+
 ```Json
 {
    "SbConnectionString": "Your Connection String with manage rights",
 }
 ```
+On start of unit tests the program will lookup the configuration file 'credentials.json' and read required settings. For this reason 'project.json' file is set to copy 'credentials.json' file to output folder. For more information please see property 'copyToOutput' in 'project.json'.
+
 * Write "copyToOutput": "credentials.json" under buildOptions name in project.json file so, it will be copied automatically to binary (bin\Debug\netcoreapp1.0) folder.
 ```Json
 {
