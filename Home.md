@@ -49,6 +49,47 @@ public class Settings
         }
     } 
 ```
+## Samples
+### How to send message ?
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Create Message with Properties, key and value.
+* Send Message using Queue Client. For example,
+
+```C#
+public void SendMessageToQueue()
+{
+   var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+   var path = "queuename"; //Name of the Queue
+   var protocol = "amqp"; //Protocol name, currently support http and amqp protocols 
+   QueueClient client = QueueClient.FromConnectionString(connectionString, path, protocol);
+   string key = "test";
+   int value = 12345;
+   Message msg = new Message ("Sample message")
+      {
+       Properties = { { key, value} }
+      };
+      client.Send(msg).Wait();
+}
+```
+### How to read message ?
+* Create a Queue Client with connection string, Queue path and Protocol.
+* Give Receive Mode (ReceiveAndDelete or PeekLock). For example,
+```C#
+Public void ReadMessag()
+{
+   var connectionString ="Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
+   var path = "queuename"; //Name of the Queue
+   var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
+   QueueClient client = QueueClient.FromConnectionString(connectionString, path, protocol);
+   while (true)
+            {
+                var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete).Result;
+                if (rcvMessage == null)
+                    break;
+            }
+}
+```
+To see more samples go to [Samples](https://github.com/daenetCorporation/AzureServiceBus-Open-SDK/wiki/Samples) page.
 
 ### How to create a nuget package?
 Add this to project.json file.
