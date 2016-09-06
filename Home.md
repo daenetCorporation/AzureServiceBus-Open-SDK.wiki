@@ -49,11 +49,11 @@ Public void ReadMessag()
    var protocol = "amqp"; //Protocol name, currently support http and amqp protocols
    QueueClient client = QueueClient.FromConnectionString(connectionString, path, protocol);
    while (true)
-            {
-                var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete).Result;
-                if (rcvMessage == null)
-                    break;
-            }
+        {
+            var rcvMessage = client.Receive(ReceiveMode.ReceiveAndDelete).Result;
+            if (rcvMessage == null)
+            break;
+        }
 }
 ```
 To see more samples go to [Samples](https://github.com/daenetCorporation/AzureServiceBus-Open-SDK/wiki/Samples) page.
