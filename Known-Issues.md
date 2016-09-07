@@ -1,7 +1,7 @@
-There have some known issues 
-
 ###HTTP protocol returns string 
-If you want to compare with integer, double or some other type first you have parse it then compare it. for example 
+
+HTTP returns always string, if you want to compare it with integer, double or some other .Net types firstly you have to convert to specified .Net type and then compare it. For example -
+
 ```C#
 public void SendToQueueUsingHttp_Int32()
         {
@@ -29,7 +29,9 @@ public void SendToQueueUsingHttp_Int32()
         }
 ```
 ### Double with dot(.) 
+
 Every double type should be with dot, for example ```double value = 250.0```
 
 ### Int64 with L
+
 64-bit signed integer should be with L, for example ```Int64 value = 225511L```
