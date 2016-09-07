@@ -308,7 +308,7 @@ public void ReceiveMessageFromSubscription()
 * Create Message with Properties, key and value.
 * Send Message using Event Hub Client. For example, send Message using Http protocol
 ````C#
-public void SendMessageToEventHubUsing()
+public void SendMessageToEventHub()
 {
     var connectionString = "Endpoint=sb:// ;SharedAccessKeyName= ;SharedAccessKey= "; // "Your Connection String with manage rights";
     var eventHubName = "eventHubName"; //Name of the Event Hub
