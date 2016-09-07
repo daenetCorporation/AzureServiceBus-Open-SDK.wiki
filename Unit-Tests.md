@@ -1,7 +1,7 @@
 ## Environment Setup
 ### How to setup environment for unit test ?
 1. Give connection string in ConnectionString property of Program class in ServiceBus.OpenSdk.EnvironmentSetup Console Application and run it.
-2. It will create 18 Queue and 15 Topic for each Test because, test runs parallelly. Queue name will be iotqueue0, iotqueue2,.....iotqueue18, Topic name will be iottopic0,iottopic1,....iottopic15, and Subscription name will be iotsubscription.
+2. It will create 18 Queue, 15 Topic and 1 Event Hub for each Test because test runs parallelly. Queue name will be iotqueue0, iotqueue2,.....iotqueue18, Topic name will be iottopic0,iottopic1,....iottopic15, Subscription name will be iotsubscription and Event Hub Name will be iotevenhub.
 3. Add credentials.json file to ServiceBus.OpenSdk.UnitTestsCore .Net Core Project and add Service Bus Connection Srting under SbConnectionString name. Download credentials.json [here](https://github.com/daenetCorporation/AzureServiceBus-Open-SDK/blob/master/credentials.json).
 4. Write ```"copyToOutput": "credentials.json" ``` under buildOptions name in project.json file so, it will be copied automatically to binary (bin\Debug\netcoreapp1.0) folder.
 
